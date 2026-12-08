@@ -9,12 +9,13 @@ from datetime import datetime
 import re  # Import re for emoji stripping
 
 # Configure API keys
-GEMINI_API_KEY = "AIzaSyBqVy-aaD1KRUtTN2i4TiqDsFgLLY3FA2s"
+GEMINI_API_KEY = os.environ["GCP_API_KEY"]
+
 WEATHER_API_KEY = "606de568beb36a59ed1be29e162c0f57"
 
 # Initialize Gemini client
 genai.configure(api_key=GEMINI_API_KEY)
-model = genai.GenerativeModel("gemini-1.5-flash")
+model = genai.GenerativeModel("gemini-3.5-flash-lite")
 
 
 # Function to fetch weather data with debugging
@@ -231,7 +232,7 @@ if not st.session_state.logged_in:
     # Footer
     st.markdown("""
     <footer>
-        Created by Naga Srinivasa Reddy, David, Shashank. Grow greener with GardenAI!
+        Created by Naga Srinivasa Reddy Gandra. Grow greener with GardenAI!
     </footer>
     """, unsafe_allow_html=True)
 
@@ -309,6 +310,6 @@ else:
     # Footer
     st.markdown("""
     <footer>
-        Created by Naga Srinivasa Reddy, David, Shashank. Grow greener with GardenAI!
+        Created by Naga Srinivasa Reddy Gandra. Grow greener with GardenAI!
     </footer>
     """, unsafe_allow_html=True)
