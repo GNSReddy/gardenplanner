@@ -12,32 +12,32 @@ import re  # Import re for emoji stripping
 # Load API keys securely
 from dotenv import load_dotenv
 
-load_dotenv()
+# Load .env from the same folder as app.py
+from pathlib import Path
 
-def get_api_key(key_name):
-    value = os.getenv(key_name)
-
-    if not value:
-        try:
-            value = st.secrets[key_name]
-        except Exception:
-            value = None
-
-    return value
+env_path = Path(__file__).parent / ".env"
+load_dotenv(dotenv_path=env_path, override=True)
 
 
-GEMINI_API_KEY = get_api_key("GCP_API_KEY")
-WEATHER_API_KEY = get_api_key("WEATHER_API_KEY")
+# Get API keys
+GEMINI_API_KEY = os.getenv("GCP_API_KEY")
+WEATHER_API_KEY = os.getenv("WEATHER_API_KEY")
+
+
+# Check API keys
+if not GEMINI_API_KEY:
+    st.error("Gemini API key is missing in .env")
+
+if not WEATHER_API_KEY:
+    st.error("Weather API key is missing in .env")
 
 if not GEMINI_API_KEY or not WEATHER_API_KEY:
-    st.error("API keys are missing. Please configure them.")
     st.stop()
 
 
-# Initialize Gemini client
+# Initialize Gemini
 genai.configure(api_key=GEMINI_API_KEY)
 model = genai.GenerativeModel("gemini-3.5-flash-lite")
-
 
 # Function to fetch weather data with debugging
 def get_weather(location):
