@@ -8,10 +8,31 @@ import json
 from datetime import datetime
 import re  # Import re for emoji stripping
 
-# Configure API keys
-GEMINI_API_KEY = os.environ["GCP_API_KEY"]
 
-WEATHER_API_KEY = "606de568beb36a59ed1be29e162c0f57"
+# Load API keys securely
+from dotenv import load_dotenv
+
+load_dotenv()
+
+def get_api_key(key_name):
+    value = os.getenv(key_name)
+
+    if not value:
+        try:
+            value = st.secrets[key_name]
+        except Exception:
+            value = None
+
+    return value
+
+
+GEMINI_API_KEY = get_api_key("GCP_API_KEY")
+WEATHER_API_KEY = get_api_key("WEATHER_API_KEY")
+
+if not GEMINI_API_KEY or not WEATHER_API_KEY:
+    st.error("API keys are missing. Please configure them.")
+    st.stop()
+
 
 # Initialize Gemini client
 genai.configure(api_key=GEMINI_API_KEY)
